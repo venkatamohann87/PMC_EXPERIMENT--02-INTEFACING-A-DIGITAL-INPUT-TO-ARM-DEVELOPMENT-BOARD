@@ -1,10 +1,12 @@
 # EXPERIMENT--02-INTEFACING-A-DIGITAL-INPUT-TO-ARM-DEVELOPMENT-BOARD
-## Name :
-## Roll no :
-## Date of Experiment :
+## Name : VENKATA MOHAN N
+## Roll no : 212224230298
+## Date of Experiment : 06/12/2026
 
-## Aim: To Interface a Digital Input  (userpush button  ) to ARM   development board and write a  program to obtain  the data and flash the led  
-## Components required: STM32 CUBE IDE, ARM IOT development board,  STM programmer tool.
+## Aim:
+To Interface a Digital Input  (userpush button  ) to ARM   development board and write a  program to obtain  the data and flash the led  
+## Components required:
+STM32 CUBE IDE, ARM IOT development board,  STM programmer tool.
 ## Theory 
 The full form of an ARM is an advanced reduced instruction set computer (RISC) machine, and it is a 32-bit processor architecture expanded by ARM holdings. The applications of an ARM processor include several microcontrollers as well as processors. The architecture of an ARM processor was licensed by many corporations for designing ARM processor-based SoC products and CPUs. This allows the corporations to manufacture their products using ARM architecture. Likewise, all main semiconductor companies will make ARM-based SOCs such as Samsung, Atmel, TI etc.
 
@@ -55,13 +57,46 @@ The full form of an ARM is an advanced reduced instruction set computer (RISC) m
 
 
 ## STM 32 CUBE PROGRAM :
-
+```
+#include "main.h"
+#include<stdbool.h>
+bool a;
+void SystemClock_Config(void);
+static void MX_GPIO_Init(void);
+static void MX_USART1_UART_Init(void);
+int main(void)
+{
+     HAL_Init();
+     SystemClock_Config();
+     MX_GPIO_Init();
+     MX_USART1_UART_Init();
+while (1)
+    {
+  	  a=HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_13);
+  	  if(a==0)
+  	  {
+  		  HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+  		  HAL_Delay(1000);
+  	  }
+  	  else
+  	  {
+  		  HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_RESET);
+  		  HAL_Delay(1000);
+  	  }
+}}
+```
 
 
 ## Output  :
  
-## layout of the circuit 
+<img width="1280" height="960" alt="631000749-7dbe4b10-2ca2-4ce7-82ef-afd16447e343" src="https://github.com/user-attachments/assets/68a65a45-26f7-46e2-a34c-ec32598efeb6" />
  
+ <img width="1280" height="960" alt="631000887-e8898b77-b460-44bd-be31-f3dcde7cdb7c" src="https://github.com/user-attachments/assets/a55a077a-a882-4324-994e-0111803fb402" />
+
+
+
+
+
  
 ## Result :
 Interfacing a digital Input (Pushbutton ) with ARM microcontroller based IOT development is executed and the results are verified.
